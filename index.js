@@ -43,6 +43,7 @@ app.get("/add", (req, res) => {
 
   // read password from .env file
   const envPassword = process.env.PASS;
+  console.log(envPassword);
 
   if (password !== envPassword) {
     return res.status(401).json({ error: "Invalid password" });
