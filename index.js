@@ -37,9 +37,16 @@ app.get("/usernames", (req, res) => {
   res.json(data);
 });
 
-// POST /usernames - Add a new username
-app.post("/usernames", (req, res) => {
-  const { username } = req.body;
+app.get("/add", (req, res) => {
+  const username = req.query.u;
+  const password = req.query.p;
+
+  // read password from .env file
+  const envPassword = process.env.PASS;
+
+  if (password !== envPassword) {
+    return res.status(401).json({ error: "Invalid password" });
+  }
 
   if (!username) {
     return res.status(400).json({ error: "Username is required" });
